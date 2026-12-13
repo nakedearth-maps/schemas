@@ -1,4 +1,5 @@
 {
+  "_comment": "94 range EAWS id and unique keys",
   "slovensko": {
     "id": "slovakia",
     "regions": {
@@ -8,7 +9,7 @@
   "mountains": {
     "id": "mountains",
     "ranges": {
-      "vysoke_tatry": { "id": "slovakia-presovsky" }
+      "vysoke-tatry-vychod": { "id": "slovakia-presovsky" }
     }
   }
 }

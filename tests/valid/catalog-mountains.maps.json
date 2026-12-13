@@ -1,4 +1,5 @@
 {
+  "_comment": "94 range EAWS id and unique keys",
   "_updated_ts": 1792832400,
   "slovensko": {
     "id": "slovakia",
@@ -7,8 +8,9 @@
       "presovsky": { "id": "slovakia-presovsky", "name": "Prešovský kraj" }
     },
     "mountains": {
-      "vysoke_tatry": {
-        "id": "slovakia-vysoke_tatry",
+      "vysoke-tatry-vychod": {
+        "id": "slovakia-vysoke-tatry-vychod",
+        "eaws": "SK-01",
         "name": "Vysoké Tatry",
         "bbox": [19.9, 49.09, 20.32, 49.25],
         "contour_interval": 2.5,

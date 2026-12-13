@@ -1,0 +1,21 @@
+{
+  "_comment": "94 range EAWS id and unique keys",
+  "slovensko": {
+    "id": "slovakia",
+    "regions": {
+      "presovsky": {
+        "id": "slovakia-presovsky",
+        "subregions": { "vysoke_tatry": { "id": "slovakia-presovsky-vysoke_tatry" } }
+      }
+    }
+  },
+  "mountains": {
+    "id": "mountains",
+    "ranges": {
+      "vysoke-tatry-vychod": { "id": "vysoke-tatry-vychod", "eaws": "SK-01" },
+      "krivanska-mala-fatra": { "id": "krivanska-mala-fatra", "eaws": "SK-07" },
+      "alpine-micro": { "id": "alpine-micro", "eaws": "AT-07-12" },
+      "pieniny": { "id": "pieniny" }
+    }
+  }
+}

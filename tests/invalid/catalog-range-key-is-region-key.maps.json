@@ -1,0 +1,8 @@
+{
+  "_comment": "94 range EAWS id and unique keys",
+  "slovensko": {
+    "id": "slovakia",
+    "regions": { "pieniny": { "id": "slovakia-pieniny" } },
+    "mountains": { "pieniny": { "id": "pieniny" } }
+  }
+}
