@@ -1,0 +1,8 @@
+{
+  "mountains": {
+    "id": "mountains",
+    "ranges": {
+      "vysoke-tatry-vychod": { "id": "vysoke-tatry-vychod", "eaws": 1 }
+    }
+  }
+}

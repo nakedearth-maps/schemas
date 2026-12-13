@@ -758,8 +758,8 @@ A map draws the ranges through one `mountains` layer. Its `hiddenParts` leaves s
 ```jsonc
 "mountains": { "id": "mountains", "name": "Mountains",
   "ranges": {
-    "vysoke_tatry": { "id": "mountains-vysoke_tatry", "name": "Vysoké Tatry",
-      "country": "slovensko", "bbox": [19.9, 49.09, 20.32, 49.25], "contour_interval": 2,
+    "vysoke-tatry-vychod": { "id": "mountains-vysoke-tatry-vychod", "name": "Vysoké Tatry – východ",
+      "eaws": "SK-01", "country": "slovensko", "bbox": [19.9, 49.09, 20.32, 49.25], "contour_interval": 2,
       "maps": { "terrain": { "download": "…" }, "roads": { "download": "…" },
                 "aerial_summer": { "download": "…" } } } } }
 ```
@@ -767,6 +767,11 @@ A map draws the ranges through one `mountains` layer. Its `hiddenParts` leaves s
 Its id is `mountains` and its key, joined by `-`, unique with the region ids. Catalogs written
 before the category listed ranges under their country's `mountains` (`slovakia-vysoke_tatry`);
 a reader takes those as ranges of that country.
+
+A range's key is lowercase words joined by `-` (`^[a-z0-9]+(-[a-z0-9]+)*$`) and is used by no other
+range, region or subregion anywhere in the catalog; `tools/validate.py` refuses a clash, which JSON
+Schema cannot say. `eaws` (`^[A-Z]{2}(-[0-9]{2}){1,2}$`, `SK-01`) is its EAWS micro-region id, data
+beside the key and absent where the EAWS draws no region.
 
 ### Orthophotos
 

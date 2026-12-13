@@ -119,20 +119,29 @@ def json_issues(validator, data, where=""):
 
 
 def catalog_issues(validator, data):
-    """The schema, then what it can't say: no region id twice."""
+    """The schema, then what it can't say: no region id twice, no range key shared."""
     found = json_issues(validator, data)
     if found:
         return found
     seen = {}
-    pending = [(f"$.{k}", v) for k, v in json.loads(data).items() if not k.startswith(("_", "$"))]
+    keys = {"range": {}, "other": {}}
+    document = json.loads(data)
+    pending = [(f"$.{k}", v) for k, v in document.items() if not k.startswith(("_", "$"))]
     while pending:
         where, area = pending.pop()
+        if where.rsplit(".", 2)[-2:-1] in (["ranges"], ["mountains"]):
+            keys["range"].setdefault(where.rsplit(".", 1)[-1], []).append(where)
+        elif where.rsplit(".", 2)[-2:-1] in (["regions"], ["subregions"]):
+            keys["other"].setdefault(where.rsplit(".", 1)[-1], []).append(where)
         if area.get("id") in seen:
             found.append(f"{where}: id {area['id']} is also {seen[area['id']]}")
         elif "id" in area:
             seen[area["id"]] = where
         for nest in ("regions", "subregions", "mountains", "ranges"):
             pending += [(f"{where}.{nest}.{k}", v) for k, v in (area.get(nest) or {}).items()]
+    for key, places in keys["range"].items():
+        every = sorted(places + keys["other"].get(key, []))
+        found += [f"{place}: key {key} is also {every[0]}" for place in every[1:]]
     return sorted(found)
 
 

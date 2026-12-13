@@ -1,0 +1,15 @@
+{
+  "slovensko": {
+    "id": "slovakia",
+    "regions": {
+      "presovsky": {
+        "id": "slovakia-presovsky",
+        "subregions": { "vysoke-tatry": { "id": "slovakia-presovsky-vysoke-tatry" } }
+      }
+    }
+  },
+  "mountains": {
+    "id": "mountains",
+    "ranges": { "vysoke-tatry": { "id": "vysoke-tatry" } }
+  }
+}

@@ -8,7 +8,7 @@
   "mountains": {
     "id": "mountains",
     "ranges": {
-      "vysoke_tatry": { "id": "slovakia-presovsky" }
+      "vysoke-tatry-vychod": { "id": "slovakia-presovsky" }
     }
   }
 }

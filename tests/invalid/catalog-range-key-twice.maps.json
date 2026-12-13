@@ -1,0 +1,10 @@
+{
+  "slovensko": {
+    "id": "slovakia",
+    "mountains": { "pieniny": { "id": "pieniny" } }
+  },
+  "mountains": {
+    "id": "mountains",
+    "ranges": { "pieniny": { "id": "pieniny-2" } }
+  }
+}
