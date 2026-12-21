@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/mapson.schema.json",
+  "_schemaVersion": 1,
+  "id": "5A1D0097-0000-4000-A000-000000000001",
+  "name": "Landscape and the advanced height model (97)",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": false,
+  "stack": [
+    {
+      "id": "5A1D0097-0000-4000-A000-000000000002",
+      "name": "Landscape",
+      "symbol": "leaf",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "region": {
+          "overlay": "landscape"
+        }
+      }
+    },
+    {
+      "id": "5A1D0097-0000-4000-A000-000000000003",
+      "name": "Advanced height model",
+      "symbol": "mountain.2",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "region": {
+          "overlay": "advancedHeightModel"
+        }
+      }
+    }
+  ],
+  "styles": []
+}

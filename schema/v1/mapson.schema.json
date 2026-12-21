@@ -435,8 +435,9 @@
           "properties": {
             "overlay": {
               "type": "string",
-              "enum": ["cartography", "hillshading", "heightModel", "contours", "rocks",
-                       "aerialSummer", "aerialWinter", "orthophoto", "waymarked",
+              "enum": ["cartography", "hillshading", "heightModel", "advancedHeightModel",
+                       "contours", "rocks", "aerialSummer", "aerialWinter", "orthophoto",
+                       "landscape", "waymarked",
                        "roads", "paths", "points", "boundaries", "water", "railways",
                        "history", "names", "ski", "settlements", "mountains",
                        "contoursRocks", "roadsPaths", "hillshade", "terrain3D", "trails",
