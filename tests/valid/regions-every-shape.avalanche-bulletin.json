@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "generatedAt": "2026-06-01T16:15:00Z",
+  "languages": [],
+  "sources": [
+    {
+      "id": "every-shape",
+      "status": "out-of-season",
+      "languages": [],
+      "documents": [],
+      "regions": [
+        "SK-01",
+        "AT-07-04",
+        "AT-07-04-01",
+        "AT-02-01-02-01",
+        "RO-1",
+        "UA-001",
+        "CH-1111",
+        "DE-BY-10",
+        "ES-NA",
+        "ES-CT-L-04",
+        "ES-CT-RF",
+        "GB-SCT-2",
+        "IT-21-CN-01",
+        "IT-32-BZ-01-01",
+        "IT-25-SO-LI",
+        "IT-MeteoMont-01-1",
+        "IT-MeteoMont-VA-1",
+        "SI2",
+        "LI"
+      ]
+    }
+  ],
+  "bulletins": []
+}

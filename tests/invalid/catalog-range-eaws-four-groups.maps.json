@@ -1,9 +1,0 @@
-{
-  "_comment": "98 an EAWS id deeper than a sub-region",
-  "mountains": {
-    "id": "mountains",
-    "ranges": {
-      "karwendel-west": { "id": "karwendel-west", "eaws": "AT-07-04-01-02" }
-    }
-  }
-}

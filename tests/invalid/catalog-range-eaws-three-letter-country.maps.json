@@ -1,0 +1,12 @@
+{
+  "_comment": "99 an EAWS id three letter country",
+  "mountains": {
+    "id": "mountains",
+    "ranges": {
+      "karwendel-west": {
+        "id": "karwendel-west",
+        "eaws": "AUT-07"
+      }
+    }
+  }
+}

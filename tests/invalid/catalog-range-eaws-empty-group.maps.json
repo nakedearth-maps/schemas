@@ -1,0 +1,12 @@
+{
+  "_comment": "99 an EAWS id empty group",
+  "mountains": {
+    "id": "mountains",
+    "ranges": {
+      "karwendel-west": {
+        "id": "karwendel-west",
+        "eaws": "AT--07"
+      }
+    }
+  }
+}

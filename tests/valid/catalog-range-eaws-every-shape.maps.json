@@ -1,0 +1,84 @@
+{
+  "_comment": "99 a region code of every shape on the EAWS list",
+  "mountains": {
+    "id": "mountains",
+    "ranges": {
+      "range-sk-01": {
+        "id": "range-sk-01",
+        "eaws": "SK-01"
+      },
+      "range-at-07-04": {
+        "id": "range-at-07-04",
+        "eaws": "AT-07-04"
+      },
+      "range-at-07-04-01": {
+        "id": "range-at-07-04-01",
+        "eaws": "AT-07-04-01"
+      },
+      "range-at-02-01-02-01": {
+        "id": "range-at-02-01-02-01",
+        "eaws": "AT-02-01-02-01"
+      },
+      "range-ro-1": {
+        "id": "range-ro-1",
+        "eaws": "RO-1"
+      },
+      "range-ua-001": {
+        "id": "range-ua-001",
+        "eaws": "UA-001"
+      },
+      "range-ch-1111": {
+        "id": "range-ch-1111",
+        "eaws": "CH-1111"
+      },
+      "range-de-by-10": {
+        "id": "range-de-by-10",
+        "eaws": "DE-BY-10"
+      },
+      "range-es-na": {
+        "id": "range-es-na",
+        "eaws": "ES-NA"
+      },
+      "range-es-ct-l-04": {
+        "id": "range-es-ct-l-04",
+        "eaws": "ES-CT-L-04"
+      },
+      "range-es-ct-rf": {
+        "id": "range-es-ct-rf",
+        "eaws": "ES-CT-RF"
+      },
+      "range-gb-sct-2": {
+        "id": "range-gb-sct-2",
+        "eaws": "GB-SCT-2"
+      },
+      "range-it-21-cn-01": {
+        "id": "range-it-21-cn-01",
+        "eaws": "IT-21-CN-01"
+      },
+      "range-it-32-bz-01-01": {
+        "id": "range-it-32-bz-01-01",
+        "eaws": "IT-32-BZ-01-01"
+      },
+      "range-it-25-so-li": {
+        "id": "range-it-25-so-li",
+        "eaws": "IT-25-SO-LI"
+      },
+      "range-it-meteomont-01-1": {
+        "id": "range-it-meteomont-01-1",
+        "eaws": "IT-MeteoMont-01-1"
+      },
+      "range-it-meteomont-va-1": {
+        "id": "range-it-meteomont-va-1",
+        "eaws": "IT-MeteoMont-VA-1"
+      },
+      "range-si2": {
+        "id": "range-si2",
+        "eaws": "SI2"
+      },
+      "range-li": {
+        "id": "range-li",
+        "eaws": "LI"
+      }
+    }
+  }
+}

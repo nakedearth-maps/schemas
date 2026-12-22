@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "output": "bulletin.json",
+  "settings": {
+    "timeoutSeconds": 30,
+    "retries": 3,
+    "retryDelaySeconds": 5,
+    "userAgent": "riki-maps-avalanche-bulletin/1"
+  },
+  "outline": {
+    "url": "https://regions.avalanches.org/outline.geojson"
+  },
+  "sources": [
+    {
+      "id": "laviny-sk",
+      "name": "Lavíny.sk",
+      "provider": "Stredisko lavínovej prevencie HZS",
+      "website": "https://www.laviny.sk",
+      "countries": [
+        "SK"
+      ],
+      "regions": [
+        "SK-01",
+        "AT-07-04",
+        "AT-07-04-01",
+        "AT-02-01-02-01",
+        "RO-1",
+        "UA-001",
+        "CH-1111",
+        "DE-BY-10",
+        "ES-NA",
+        "ES-CT-L-04",
+        "ES-CT-RF",
+        "GB-SCT-2",
+        "IT-21-CN-01",
+        "IT-32-BZ-01-01",
+        "IT-25-SO-LI",
+        "IT-MeteoMont-01-1",
+        "IT-MeteoMont-VA-1",
+        "SI2",
+        "LI"
+      ],
+      "primaryLanguage": "sk",
+      "bulletins": [
+        {
+          "language": "sk",
+          "format": "caaml5-xml",
+          "url": "https://static.laviny.sk/bulletins/latest/sk.xml"
+        },
+        {
+          "language": "en",
+          "format": "caaml5-xml",
+          "url": "https://static.laviny.sk/bulletins/latest/en.xml"
+        }
+      ],
+      "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json"
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "every-shape",
+      "name": "99 a region code of every shape on the EAWS list",
+      "regions": [
+        "SK-01",
+        "AT-07-04",
+        "AT-07-04-01",
+        "AT-02-01-02-01",
+        "RO-1",
+        "UA-001",
+        "CH-1111",
+        "DE-BY-10",
+        "ES-NA",
+        "ES-CT-L-04",
+        "ES-CT-RF",
+        "GB-SCT-2",
+        "IT-21-CN-01",
+        "IT-32-BZ-01-01",
+        "IT-25-SO-LI",
+        "IT-MeteoMont-01-1",
+        "IT-MeteoMont-VA-1",
+        "SI2",
+        "LI"
+      ],
+      "reason": "its API takes one micro-region at a time"
+    }
+  ]
+}

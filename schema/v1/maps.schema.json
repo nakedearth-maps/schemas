@@ -65,8 +65,8 @@
         },
         "eaws": {
           "type": "string",
-          "pattern": "^[A-Z]{2}(-[0-9]{2}){1,3}$",
-          "description": "A range's: its EAWS micro-region id (`SK-01`, `AT-07-04-01`), data beside its key; absent where the EAWS draws no region."
+          "pattern": "^[A-Z]{2}[0-9]?(-[A-Z0-9][A-Za-z0-9]*)*$",
+          "description": "A range's: its EAWS micro-region id (`SK-01`, `AT-07-04-01`, `CH-1111`, `IT-32-BZ-01-01`), data beside its key; absent where the EAWS draws no region."
         },
         "updated_ts": { "$ref": "mapson.schema.json#/$defs/date" },
         "run": { "type": "string", "description": "The CI run that built it." },
