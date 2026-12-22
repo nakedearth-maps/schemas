@@ -103,7 +103,15 @@ def kind_of(path):
         return "avalanche-index"
     if name == "laysets.json" or name.endswith(".laysets.json"):
         return "laysets"
-    for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources", "avalanche-bulletin", "avalanche-index"):
+    for kind in (
+        "sign-names",
+        "signs-data",
+        "sign",
+        "regulations",
+        "avalanche-bulletin-sources",
+        "avalanche-bulletin",
+        "avalanche-index",
+    ):
         if name.endswith(f".{kind}.json"):
             return kind
     return SUFFIXES.get(path.suffix.lower(), "mapson")
