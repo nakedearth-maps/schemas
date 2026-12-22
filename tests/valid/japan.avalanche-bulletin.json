@@ -1,0 +1,270 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin.schema.json",
+  "version": 1,
+  "generatedAt": "2026-12-22T17:32:00Z",
+  "languages": [
+    "en"
+  ],
+  "sources": [
+    {
+      "id": "jp-jan",
+      "name": "Japan Avalanche Network",
+      "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+      "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+      "countries": [
+        "JP"
+      ],
+      "regions": [
+        "JP"
+      ],
+      "status": "ok",
+      "languages": [
+        "en"
+      ],
+      "documents": [
+        {
+          "language": "en",
+          "format": "jan-html",
+          "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en",
+          "status": "ok",
+          "bulletins": 6
+        }
+      ]
+    }
+  ],
+  "duplicates": [],
+  "bulletins": [
+    {
+      "bulletinID": "jan-11563",
+      "publicationTime": "2026-12-21T22:00:00Z",
+      "validTime": {
+        "startTime": "2026-12-21T22:00:00Z",
+        "endTime": "2026-12-22T13:00:00Z"
+      },
+      "unscheduled": false,
+      "highlights": "Sample text.",
+      "regions": [
+        {
+          "regionID": "JP-JAN-SW-HOKKAIDO",
+          "name": "SW Hokkaido"
+        }
+      ],
+      "dangerRatings": [
+        {
+          "mainValue": "considerable",
+          "elevation": {
+            "lowerBound": "treeline"
+          }
+        },
+        {
+          "mainValue": "moderate",
+          "elevation": {
+            "upperBound": "treeline"
+          }
+        }
+      ],
+      "avalancheProblems": [
+        {
+          "problemType": "new_snow",
+          "aspects": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "avalancheSize": 2,
+          "comment": "Sample text.",
+          "customData": {
+            "JAN": {
+              "name": "Storm slab",
+              "likelihood": "likely",
+              "size": [
+                1.0,
+                2.0
+              ],
+              "sectors": {
+                "alpine": {
+                  "N": "a",
+                  "NE": "a",
+                  "E": "a",
+                  "SE": "a",
+                  "S": "a",
+                  "SW": "a",
+                  "W": "a",
+                  "NW": "a"
+                },
+                "treeline": {
+                  "N": "a",
+                  "NE": "a",
+                  "E": "a",
+                  "SE": "a",
+                  "S": "a",
+                  "SW": "a",
+                  "W": "a",
+                  "NW": "a"
+                },
+                "below_treeline": {
+                  "N": "b",
+                  "NE": "b",
+                  "E": "b",
+                  "SE": "b",
+                  "S": "b",
+                  "SW": "b",
+                  "W": "b",
+                  "NW": "b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "problemType": "wind_slab",
+          "aspects": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S"
+          ],
+          "elevation": {
+            "lowerBound": "treeline"
+          },
+          "avalancheSize": 2,
+          "comment": "Sample text.",
+          "customData": {
+            "JAN": {
+              "name": "Wind slab",
+              "likelihood": "possible",
+              "size": [
+                1.0,
+                2.0
+              ],
+              "sectors": {
+                "alpine": {
+                  "N": "a",
+                  "NE": "a",
+                  "E": "a",
+                  "SE": "a",
+                  "S": "a"
+                },
+                "treeline": {
+                  "N": "b",
+                  "NE": "b",
+                  "E": "b",
+                  "SE": "b",
+                  "S": "b"
+                }
+              }
+            }
+          }
+        },
+        {
+          "problemType": "new_snow",
+          "aspects": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ],
+          "elevation": {
+            "lowerBound": "treeline"
+          },
+          "avalancheSize": 1,
+          "comment": "Sample text.",
+          "customData": {
+            "JAN": {
+              "name": "Dry loose snow",
+              "likelihood": "possible",
+              "size": [
+                1.0,
+                1.0
+              ],
+              "sectors": {
+                "alpine": {
+                  "N": "b",
+                  "NE": "b",
+                  "E": "b",
+                  "SE": "b",
+                  "S": "b",
+                  "SW": "b",
+                  "W": "b",
+                  "NW": "b"
+                },
+                "treeline": {
+                  "N": "b",
+                  "NE": "b",
+                  "E": "b",
+                  "SE": "b",
+                  "S": "b",
+                  "SW": "b",
+                  "W": "b",
+                  "NW": "b"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "avalancheActivity": {
+        "comment": "Sample text."
+      },
+      "snowpackStructure": {
+        "comment": "Sample text."
+      },
+      "travelAdvisory": {
+        "comment": "Sample text."
+      },
+      "weatherForecast": {
+        "comment": "Sample text."
+      },
+      "customData": {
+        "JAN": {
+          "bands": {
+            "alpine": "considerable",
+            "treeline": "considerable",
+            "below_treeline": "moderate"
+          },
+          "confidence": {
+            "alpine": "Fair",
+            "treeline": "Fair",
+            "below_treeline": "Fair"
+          },
+          "notes": {
+            "alpine": "Limited alpine observations",
+            "treeline": "Uncertainty due to notable weak layers in upper snowpack",
+            "below_treeline": "Uncertainty due to notable weak layers in upper snowpack"
+          },
+          "url": "https://data.nadare.jp/avalanche_informations/11563?locale=en"
+        },
+        "RIKI": {
+          "sourceID": "jp-jan"
+        },
+        "ALBINA": {
+          "bulletinPhotos": [
+            {
+              "url": "https://data.nadare.jp/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzMxMzEsInB1ciI6ImJsb2JfaWQifX0=--da078ce41daddd05c3d8570f46cd857041d1f9d4/11563.png",
+              "copyright": "Japan Avalanche Network",
+              "locationName": "SW Hokkaido",
+              "microRegionId": "JP-JAN-SW-HOKKAIDO"
+            }
+          ]
+        }
+      },
+      "lang": "en",
+      "source": {
+        "provider": {
+          "name": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+          "website": "https://data.nadare.jp/avalanche_informations/11563?locale=en"
+        }
+      }
+    }
+  ]
+}
