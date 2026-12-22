@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-22T09:09:49Z",
+ "continents": [
+  {
+   "key": "europe",
+   "countries": [
+    "AD",
+    "AT",
+    "CH",
+    "CZ",
+    "DE",
+    "ES",
+    "FI",
+    "GB",
+    "IS",
+    "IT",
+    "LI",
+    "NO",
+    "PL",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "UA"
+   ],
+   "providers": [],
+   "regions": 632,
+   "outlines": {
+    "path": "europe/regions.geojson.json",
+    "size": 3923708,
+    "sha256": "0516c0a5815a1d8843903548810a04e98018ed963608713250d9bec6d8712089"
+   }
+  },
+  {
+   "key": "asia",
+   "countries": [
+    "GE"
+   ],
+   "providers": [
+    {
+     "name": "Avalanche Georgia",
+     "website": "https://avalanche.ge",
+     "licence": null
+    }
+   ],
+   "regions": 7,
+   "outlines": {
+    "path": "asia/regions.geojson.json",
+    "size": 19667,
+    "sha256": "c216d2278b35880ebfd523cf54c3fe128cd4837d000d6a5cd8570dfe0a418317"
+   }
+  },
+  {
+   "key": "north-america",
+   "countries": [
+    "US"
+   ],
+   "providers": [
+    {
+     "name": "National Avalanche Center and the US avalanche centers",
+     "website": "https://avalanche.org",
+     "licence": null
+    }
+   ],
+   "regions": 94,
+   "outlines": {
+    "path": "north-america/regions.geojson.json",
+    "size": 454184,
+    "sha256": "ad26b7a53c5db2e96f98f4c556730da68c9ea04598beeb86b857b470acc7745e"
+   }
+  },
+  {
+   "key": "oceania",
+   "countries": [
+    "NZ"
+   ],
+   "providers": [
+    {
+     "name": "Mountain Safety Council",
+     "website": "https://www.avalanche.net.nz",
+     "licence": null
+    }
+   ],
+   "regions": 13,
+   "outlines": {
+    "path": "oceania/regions.geojson.json",
+    "size": 38219,
+    "sha256": "ee952569716b1cb9bf9ed31994544a3e7817e3323488ac79699bc8bbe6a6d220"
+   }
+  }
+ ]
+}
