@@ -770,8 +770,9 @@ a reader takes those as ranges of that country.
 
 A range's key is lowercase words joined by `-` (`^[a-z0-9]+(-[a-z0-9]+)*$`) and is used by no other
 range, region or subregion anywhere in the catalog; `tools/validate.py` refuses a clash, which JSON
-Schema cannot say. `eaws` (`^[A-Z]{2}(-[0-9]{2}){1,2}$`, `SK-01`) is its EAWS micro-region id, data
-beside the key and absent where the EAWS draws no region.
+Schema cannot say. `eaws` (`^[A-Z]{2}[0-9]?(-[A-Z0-9][A-Za-z0-9]*)*$`, `SK-01`, `CH-1111`,
+`IT-32-BZ-01-01`) is its EAWS micro-region id, data beside the key and absent where the EAWS draws
+no region.
 
 ### Orthophotos
 

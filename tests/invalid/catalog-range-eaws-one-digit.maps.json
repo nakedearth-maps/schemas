@@ -1,9 +1,0 @@
-{
-  "_comment": "94 range EAWS id and unique keys",
-  "mountains": {
-    "id": "mountains",
-    "ranges": {
-      "vysoke-tatry-vychod": { "id": "vysoke-tatry-vychod", "eaws": "SK-1" }
-    }
-  }
-}
