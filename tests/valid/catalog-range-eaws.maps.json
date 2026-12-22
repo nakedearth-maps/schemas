@@ -1,5 +1,5 @@
 {
-  "_comment": "94 range EAWS id and unique keys",
+  "_comment": "94 98 range EAWS id, a sub-region of three groups too, and unique keys",
   "slovensko": {
     "id": "slovakia",
     "regions": {
@@ -15,6 +15,7 @@
       "vysoke-tatry-vychod": { "id": "vysoke-tatry-vychod", "eaws": "SK-01" },
       "krivanska-mala-fatra": { "id": "krivanska-mala-fatra", "eaws": "SK-07" },
       "alpine-micro": { "id": "alpine-micro", "eaws": "AT-07-12" },
+      "karwendel-west": { "id": "karwendel-west", "eaws": "AT-07-04-01" },
       "pieniny": { "id": "pieniny" }
     }
   }
