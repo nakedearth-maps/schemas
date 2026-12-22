@@ -717,7 +717,8 @@
           "properties": {
             "shown": { "type": "string", "enum": ["highest", "above", "below", "morning", "afternoon"], "description": "The level a region is coloured by: the day's highest, above or below the elevation bound, the morning's or the afternoon's." },
             "labels": { "type": "string", "enum": ["icon", "number"], "description": "What a region's label point wears: the EAWS icon of its level, or the level's number. Absent: `icon`." },
-            "outlines": { "type": "string", "pattern": "^https?://.*\\{file\\}", "description": "Where the EAWS region outlines are, a template of the repository's `{file}` (`AT-07`). Absent: regions.avalanches.org." }
+            "outlines": { "type": "string", "pattern": "^https?://.*\\{file\\}", "description": "Where the EAWS region outlines are, a template of the repository's `{file}` (`AT-07`). Absent: regions.avalanches.org." },
+            "continents": { "type": "array", "items": { "enum": ["europe", "asia", "africa", "north-america", "south-america", "oceania", "antarctica"] }, "uniqueItems": true, "description": "The continents whose bulletins and outlines maptiles' layer reads, maps-core's `Continent` keys. Absent or empty: every continent of `avalanche/index.json`." }
           }
         },
         "stations": {
