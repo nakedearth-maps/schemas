@@ -82,7 +82,7 @@
       "regions": ["ES-NA", "ES-JA", "ES-GA", "ES-SO", "ES-RI"],
       "primaryLanguage": "es",
       "bulletins": [
-        {"language": "es", "format": "aemet-xml", "url": "https://www.aemet.es/xml/montana/p18tarn1.xml"}
+        {"language": "es", "format": "aemet-xml", "url": "https://www.aemet.es/xml/montana/p18tnav1.xml"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["http://www.aemet.es/xml/montana/p18tarn1.xml"]
@@ -160,6 +160,21 @@
       "api": ["https://api.avalanche.org/v2/public/products/map-layer"]
     },
     {
+      "id": "ca-avalanche-canada",
+      "name": "Avalanche Canada",
+      "provider": "Avalanche Canada",
+      "website": "https://avalanche.ca",
+      "licence": "Avalanche Canada, with written consent",
+      "countries": ["CA"],
+      "regions": ["CA"],
+      "primaryLanguage": "en",
+      "bulletins": [
+        {"language": "en", "format": "avcan-json", "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/en/products"},
+        {"language": "fr", "format": "avcan-json", "url": "https://avcan-services-api.prod.avalanche.ca/forecasts/fr/products"}
+      ],
+      "api": ["https://avcan-services-api.prod.avalanche.ca/forecasts/{lang}/products", "https://avcan-services-api.prod.avalanche.ca/forecasts/{lang}/areas"]
+    },
+    {
       "id": "nz-avalanche-advisory",
       "name": "NZ Avalanche Advisory",
       "provider": "Mountain Safety Council",
@@ -177,16 +192,18 @@
       "id": "is-imo",
       "name": "IMO",
       "provider": "Veðurstofa Íslands",
-      "website": "https://en.vedur.is/avalanches/forecast",
+      "website": "https://www.vedur.is/snjoflod/en/",
+      "licence": "IMO terms: free use, IMO named",
       "countries": ["IS"],
       "regions": ["IS"],
       "primaryLanguage": "is",
+      "season": ["10-15", "05-31"],
       "bulletins": [
         {"language": "is", "format": "imo-json", "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=is"},
         {"language": "en", "format": "imo-json", "url": "https://www.vedur.is/api/avalanche/forecast/timeline/?lang=en"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
-      "api": ["https://www.vedur.is/api/avalanche/forecast/timeline/"]
+      "api": ["https://www.vedur.is/api/avalanche/forecast/timeline/", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=en", "https://xmlweather.vedur.is/avalanche?op=xml&type=status&lang=is"]
     },
     {
       "id": "it-25-so-li-alpsolut",
@@ -218,6 +235,20 @@
       "api": ["https://servizimeteomont.csifa.carabinieri.it/api/meteomontweb/previsioni/getprevisionivalanghe/data?data={date}"]
     },
     {
+      "id": "jp-jan",
+      "name": "Japan Avalanche Network",
+      "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+      "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+      "countries": ["JP"],
+      "regions": ["JP"],
+      "primaryLanguage": "en",
+      "crawlDelaySeconds": 1,
+      "microRegions": ["2", "3", "4", "7", "6", "1"],
+      "bulletins": [
+        {"language": "en", "format": "jan-html", "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en"}
+      ]
+    },
+    {
       "id": "no-nve",
       "name": "NVE",
       "provider": "Norges vassdrags- og energidirektorat (Varsom)",
@@ -246,7 +277,7 @@
         {"language": "en", "format": "topr-html", "url": "https://lawiny.topr.pl/en/home-english/"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
-      "api": ["https://lawiny.topr.pl/"]
+      "api": ["https://lawiny.topr.pl/wp-content/uploads/caaml/caaml_{lang}_{date}.json"]
     },
     {
       "id": "pl-gopr",
@@ -308,7 +339,8 @@
         {"language": "es", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_es_CAAMLv6.json"},
         {"language": "fr", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_fr_CAAMLv6.json"},
         {"language": "it", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_it_CAAMLv6.json"},
-        {"language": "oc", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json"}
+        {"language": "oc", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_oc_CAAMLv6.json"},
+        {"language": "sl", "format": "caaml6-json", "url": "https://avalanche.report/bulletins/latest/AT-02_sl_CAAMLv6.json"}
       ],
       "regionNames": "https://regions.avalanches.org/micro-regions_names/{language}.json",
       "api": ["https://avalanche.report/bulletins/latest/{region}_{lang}_CAAMLv6.json", "https://avalanche.report/bulletins/{date}/{date}_{region}_{lang}_CAAMLv6.json"]
@@ -429,9 +461,9 @@
       "api": ["https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_{lang}_CAAMLv6.json", "https://static.de-by.lawinen-warnung.eu/bulletins/{date}/{date}_DE-BY_{lang}_CAAMLv6.json"]
     },
     {
-      "id": "es-ar-centro-de-aludes-de-aragon",
-      "name": "Centro de Aludes de Aragón",
-      "provider": "Centro de Aludes de Aragón",
+      "id": "es-ar-aludes-aragon-gobierno-aragon",
+      "name": "Aludes Aragón, Gobierno Aragón",
+      "provider": "Aludes Aragón, Gobierno Aragón",
       "website": "https://aludes.aragon.es/",
       "countries": ["ES"],
       "regions": ["ES-AR"],

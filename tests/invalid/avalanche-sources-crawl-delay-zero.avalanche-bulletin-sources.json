@@ -1,0 +1,85 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-bulletin-sources.schema.json",
+  "output": "bulletin.json",
+  "settings": {
+    "timeoutSeconds": 30,
+    "retries": 3,
+    "retryDelaySeconds": 5,
+    "userAgent": "riki-maps-avalanche-bulletin/1",
+    "season": [
+      "11-01",
+      "05-31"
+    ]
+  },
+  "sources": [
+    {
+      "id": "jp-jan",
+      "name": "Japan Avalanche Network",
+      "provider": "日本雪崩ネットワーク（JAN） / Japan Avalanche Network (JAN)",
+      "website": "https://data.nadare.jp/avalanche_informations?locale=en",
+      "countries": [
+        "JP"
+      ],
+      "regions": [
+        "JP"
+      ],
+      "primaryLanguage": "en",
+      "crawlDelaySeconds": 0,
+      "microRegions": [
+        "2",
+        "3",
+        "4",
+        "7",
+        "6",
+        "1"
+      ],
+      "bulletins": [
+        {
+          "language": "en",
+          "format": "jan-html",
+          "url": "https://data.nadare.jp/avalanche_informations?area_id={micro_region}&locale=en"
+        }
+      ]
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "fr-meteo-france",
+      "name": "Meteo France",
+      "regions": [
+        "FR"
+      ],
+      "api": [
+        "https://rwg.meteofrance.com/gdss/v1/metronome_bra/blob?sort-results-by=-blob_creation_time&blob_filename=BRA_{micro_region}.xml"
+      ],
+      "reason": "its API takes one micro-region at a time"
+    },
+    {
+      "id": "it-21-meteomont-esercito",
+      "name": "METEOMONT Esercito",
+      "regions": [
+        "IT-21",
+        "IT-23",
+        "IT-32-BZ",
+        "IT-32-TN",
+        "IT-34",
+        "IT-36",
+        "IT-65"
+      ],
+      "api": [],
+      "reason": "the outline names no API"
+    },
+    {
+      "id": "it-25-so-li-aineva",
+      "name": "AINEVA",
+      "regions": [
+        "IT-25-SO-LI"
+      ],
+      "api": [
+        "https://bollettini.aineva.it/albina_files/latest/IT-25-SO-LI_{lang}_CAAMLv6.json",
+        "https://bollettini.aineva.it/albina_files/{date}/{date}_IT-25-SO-LI_{lang}_CAAMLv6.json"
+      ],
+      "reason": "no language answers, at latest or on any day of the past year"
+    }
+  ]
+}
