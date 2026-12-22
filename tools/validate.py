@@ -12,7 +12,8 @@ Each file is checked against the schema its name says: by extension, or `maps.js
 `*.sign.json` for one country's traffic sign, `*.sign-names.json` for a sign's names and
 `*.signs-data.json` for the traffic signs viewer's data.json, `*.regulations.json` for a
 country's traffic regulations; `bulletin.json` / `*.avalanche-bulletin.json` for maptiles'
-avalanche bulletin and `avalanche-bulletins.json` / `*.avalanche-bulletin-sources.json` for its sources;
+avalanche bulletin and `avalanche-bulletins.json` / `*.avalanche-bulletin-sources.json` for its sources,
+`avalanche/index.json` / `*.avalanche-index.json` for its continents' index;
 `laysets.json` / `*.laysets.json` for a layer asset set's manifest.
 A folder is read as a mapspack, or a layer asset set when named `*.laysets`; a .mapszip, .mapsaar or
 .laysetsaar is unpacked into one first.
@@ -48,6 +49,7 @@ NAMES = (
     "regulations",
     "avalanche-bulletin",
     "avalanche-bulletin-sources",
+    "avalanche-index",
     "laysets",
 )
 SUFFIXES = {
@@ -97,9 +99,19 @@ def kind_of(path):
         return "avalanche-bulletin"
     if name == "avalanche-bulletins.json":
         return "avalanche-bulletin-sources"
+    if name == "index.json" and path.parent.name == "avalanche":
+        return "avalanche-index"
     if name == "laysets.json" or name.endswith(".laysets.json"):
         return "laysets"
-    for kind in ("sign-names", "signs-data", "sign", "regulations", "avalanche-bulletin-sources", "avalanche-bulletin"):
+    for kind in (
+        "sign-names",
+        "signs-data",
+        "sign",
+        "regulations",
+        "avalanche-bulletin-sources",
+        "avalanche-bulletin",
+        "avalanche-index",
+    ):
         if name.endswith(f".{kind}.json"):
             return kind
     return SUFFIXES.get(path.suffix.lower(), "mapson")

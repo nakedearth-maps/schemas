@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/avalanche-index.schema.json",
+  "title": "avalanche index v1",
+  "description": "`avalanche/index.json`, which the maptiles workflow “Data · avalanche regions” writes weekly: the continents with an avalanche service, so Riki Maps offers only them and fetches a continent's outlines again only when their sha256 changes.",
+  "type": "object",
+  "required": [
+    "version",
+    "generatedAt",
+    "continents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The schema the file follows: this schema's $id."
+    },
+    "version": {
+      "const": 1,
+      "description": "The shape of this file; a new one is a new number."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "When the run wrote the file, UTC."
+    },
+    "continents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/continent"
+      },
+      "description": "Each continent where at least one service issues a bulletin; one without a service is left out."
+    }
+  },
+  "$defs": {
+    "continent": {
+      "type": "object",
+      "required": [
+        "key",
+        "countries",
+        "providers",
+        "regions",
+        "outlines"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "description": "ISO 3166-1 codes of the countries whose service issues a bulletin."
+        },
+        "providers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provider"
+          }
+        },
+        "regions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How many regions the continent's outlines hold."
+        },
+        "outlines": {
+          "type": "object",
+          "required": [
+            "path",
+            "size",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^[a-z-]+/regions\\.geojson\\.json$",
+              "description": "The outlines' file, relative to `avalanche/`."
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Its size in bytes, uncompressed."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "name",
+        "website",
+        "licence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://"
+        },
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null: the provider states none."
+        }
+      }
+    },
+    "key": {
+      "enum": [
+        "europe",
+        "asia",
+        "africa",
+        "north-america",
+        "south-america",
+        "oceania",
+        "antarctica"
+      ],
+      "description": "maps-core's `Continent` key."
+    }
+  }
+}

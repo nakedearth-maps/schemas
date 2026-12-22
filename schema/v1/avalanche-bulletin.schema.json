@@ -9,6 +9,10 @@
     "$schema": { "type": "string", "description": "The schema the file follows: this schema's $id." },
     "version": { "const": 1, "description": "The shape of this file; a new one is a new number." },
     "generatedAt": { "$ref": "#/$defs/time", "description": "When the run wrote the file." },
+    "continent": {
+      "enum": ["europe", "asia", "africa", "north-america", "south-america", "oceania", "antarctica"],
+      "description": "Absent in the root `bulletin.json`; in `avalanche/<continent>/bulletin.json` the continent whose bulletins it holds, maps-core's `Continent` key."
+    },
     "languages": {
       "type": "array",
       "items": { "$ref": "#/$defs/language" },
