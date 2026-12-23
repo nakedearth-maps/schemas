@@ -106,6 +106,17 @@ Keys are language tags as Apple's `.lproj` folders name them (`de`, `pt-BR`, `zh
 shows the text for the language it runs in (`pt-BR` also takes `pt`), else `name` or `note`. The
 texts travel with the map: a file, iCloud, a shared map.
 
+### A map without a dropped point
+
+Optional. Holding the map opens a dropped point: a sheet for that spot, whatever is drawn there.
+A map answered by its layers' taps alone switches it off with `hidesDroppedPoint`:
+
+```jsonc
+{ "name": "Parcels", "hidesDroppedPoint": true }
+```
+
+A tap on a layer still opens what it tapped. Absent or `false`, a hold opens the point.
+
 ### Geographical names
 
 A `names` layer draws the region's names of places and land, a kind each: `city`, `village`,
