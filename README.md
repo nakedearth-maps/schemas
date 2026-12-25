@@ -785,6 +785,11 @@ Schema cannot say. `eaws` (`^[A-Z]{2}[0-9]?(-[A-Z0-9][A-Za-z0-9]*)*$`, `SK-01`, 
 `IT-32-BZ-01-01`) is its EAWS micro-region id, data beside the key and absent where the EAWS draws
 no region.
 
+A key ending `-demo` (`lomnicky-stit-demo`, id `mountains-lomnicky_stit_demo`) is a small sample to
+try the mountains with. Riki Maps offers it in lists only in debug mode, and to a map that already
+names it. A map whose `coverage.regions` names it downloads it by itself, for everyone who gets the
+map, in debug mode or not; `mountains: true` alone never does.
+
 ### Orthophotos
 
 A region of a country with an orthophoto mosaic (Slovakia's kraje) may carry an `orthophoto`

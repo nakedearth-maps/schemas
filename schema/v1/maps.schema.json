@@ -44,7 +44,7 @@
     "rangeKey": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-      "description": "A range's key: lowercase words joined by `-`, unique among every region, subregion and range key of the catalog."
+      "description": "A range's key: lowercase words joined by `-`, unique among every region, subregion and range key of the catalog. One ending `-demo` is a sample: a reader offers it in debug mode alone, and downloads it for a map whose coverage names it."
     },
     "area": {
       "type": "object",
