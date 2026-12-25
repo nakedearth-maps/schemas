@@ -175,8 +175,9 @@ The most specific rule naming a place decides: world, then continent, then count
 mountains, then region, a subregion before its region. Leaving out wins a tie. So the third
 example is only the mountains, and the last two are both Europe: with nothing taken in,
 `exclude` leaves out of the whole world. A range no rule names goes with its country. With
-`world` true and nothing left out, the other lists are not read. Choices that leave no place at
-all are allowed in the file; Riki Maps warns while they are made. Absent says nothing about it.
+`world` true and nothing left out, the other lists are not read, but for a demo range in
+`regions`. Choices that leave no place at all are allowed in the file; Riki Maps warns while they
+are made. Absent says nothing about it.
 Continents are read from countries' codes; Russia counts as Europe, Turkey as Asia.
 
 ### Where a map opens
@@ -784,6 +785,11 @@ range, region or subregion anywhere in the catalog; `tools/validate.py` refuses 
 Schema cannot say. `eaws` (`^[A-Z]{2}[0-9]?(-[A-Z0-9][A-Za-z0-9]*)*$`, `SK-01`, `CH-1111`,
 `IT-32-BZ-01-01`) is its EAWS micro-region id, data beside the key and absent where the EAWS draws
 no region.
+
+A key ending `-demo` (`lomnicky-stit-demo`, id `mountains-lomnicky_stit_demo`) is a small sample to
+try the mountains with. Riki Maps offers it in lists only in debug mode, and to a map that already
+names it. A map whose `coverage.regions` names it downloads it by itself, for everyone who gets the
+map, in debug mode or not; `mountains: true` alone never does.
 
 ### Orthophotos
 

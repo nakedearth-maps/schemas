@@ -1,0 +1,29 @@
+{
+  "_comment": "108 a demo range, known by its key's ending",
+  "mountains": {
+    "id": "mountains",
+    "name": "Mountains",
+    "ranges": {
+      "lomnicky-stit-demo": {
+        "id": "mountains-lomnicky_stit_demo",
+        "name": "Lomnický štít – demo",
+        "country": "slovensko",
+        "countries": [
+          "SK"
+        ],
+        "bbox": [
+          20.2061,
+          49.1908,
+          20.2201,
+          49.1998
+        ],
+        "aerial_summer_maxzoom": 18,
+        "maps": {
+          "aerial_summer": {
+            "download": "https://drive.google.com/uc?export=download&id=1abk"
+          }
+        }
+      }
+    }
+  }
+}
