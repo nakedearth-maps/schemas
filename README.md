@@ -175,7 +175,7 @@ The most specific rule naming a place decides: world, then continent, then count
 mountains, then region, a subregion before its region. Leaving out wins a tie. So the third
 example is only the mountains, and the last two are both Europe: with nothing taken in,
 `exclude` leaves out of the whole world. A range no rule names goes with its country. With
-`world` true and nothing left out, the other lists are not read. Choices that leave no place at
+`world` true and nothing left out, the other lists are not read, but for a demo range in `regions`. Choices that leave no place at
 all are allowed in the file; Riki Maps warns while they are made. Absent says nothing about it.
 Continents are read from countries' codes; Russia counts as Europe, Turkey as Asia.
 
