@@ -200,7 +200,8 @@
       "description": "The oldest readers that can show the map; an older one warns before opening or downloading it. Absent: any.",
       "properties": {
         "app": { "$ref": "#/$defs/appVersion", "description": "The oldest Riki Maps; one made it the beta version it was made in, X.Y.0." },
-        "browser": { "$ref": "#/$defs/appVersion", "description": "The oldest browser viewer, which a phone serves to browsers nearby. Absent: any." }
+        "browser": { "$ref": "#/$defs/appVersion", "description": "The oldest browser viewer, which a phone serves to browsers nearby. Absent: any." },
+        "nakedEarth": { "$ref": "#/$defs/appVersion", "description": "The oldest NakedEarth Maps, whose versions count apart from Riki Maps'. Absent: any." }
       }
     },
     "appVersion": {
