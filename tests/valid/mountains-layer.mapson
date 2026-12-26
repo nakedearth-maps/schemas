@@ -15,7 +15,7 @@
       "role": "base",
       "opacity": 1,
       "isEnabled": true,
-      "hiddenParts": ["aerialWinter", "heightModel"],
+      "hiddenParts": ["aerialWinter", "heightModel", "settlements"],
       "source": {
         "region": {
           "overlay": "mountains"

@@ -314,7 +314,8 @@
           "items": {
             "type": "string",
             "enum": ["hillshading", "heightModel", "contours", "rocks", "roads", "paths",
-                     "water", "points", "boundaries", "ski", "aerialSummer", "aerialWinter"]
+                     "water", "settlements", "points", "boundaries", "ski", "aerialSummer",
+                     "aerialWinter"]
           },
           "uniqueItems": true,
           "description": "The parts a `mountains` layer leaves off its ranges. Absent or empty draws every part."
