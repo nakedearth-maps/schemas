@@ -73,6 +73,7 @@
         "requiresUnlock": { "type": "boolean", "description": "Whether Face ID, Touch ID or the device passcode is asked before the map is shown or edited; absent opens it freely." },
         "access": { "$ref": "#/$defs/access" },
         "coverage": { "$ref": "#/$defs/coverage" },
+        "keepsInsideCoverage": { "type": "boolean", "description": "Whether the reader can neither move nor zoom out past the coverage; absent, or a coverage that bounds nothing, holds nobody." },
         "start": { "$ref": "#/$defs/mapStart" },
         "minimumVersion": { "$ref": "#/$defs/minimumVersion" },
         "fromUnsignedFile": { "type": "boolean", "description": "Whether the map came in from a file Riki Maps did not sign; such a map is never published to the gallery, and the mark travels with every copy." },
