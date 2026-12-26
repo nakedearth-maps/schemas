@@ -760,8 +760,8 @@ place where it has data. A range may cross a region or a state border, which is 
 to no country.
 
 A map draws the ranges through one `mountains` layer. Its `hiddenParts` leaves some off them —
-`hillshading`, `heightModel`, `contours`, `rocks`, `roads`, `paths`, `water`, `points`,
-`boundaries`, `ski`, `aerialSummer`, `aerialWinter` — and a map holding it covers `mountains`:
+`hillshading`, `heightModel`, `contours`, `rocks`, `roads`, `paths`, `water`,
+`settlements`, `points`, `boundaries`, `ski`, `aerialSummer`, `aerialWinter` — and a map holding it covers `mountains`:
 
 ```jsonc
 { "source": { "region": { "overlay": "mountains" } }, "hiddenParts": ["aerialWinter"] }
