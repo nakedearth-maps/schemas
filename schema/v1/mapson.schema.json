@@ -455,14 +455,14 @@
           "properties": {
             "overlay": {
               "type": "string",
-              "enum": ["cartography", "hillshading", "heightModel", "advancedHeightModel",
-                       "contours", "rocks", "aerialSummer", "aerialWinter", "orthophoto",
-                       "landscape", "waymarked",
+              "enum": ["hillshading", "heightModel", "advancedHeightModel",
+                       "contours", "rocks", "aerialSummer", "aerialWinter",
+                       "landscape",
                        "roads", "paths", "points", "boundaries", "water", "railways",
                        "history", "names", "ski", "settlements", "mountains",
                        "contoursRocks", "roadsPaths", "hillshade", "terrain3D", "trails",
-                       "pistes", "features"],
-              "description": "A region package; `orthophoto` is a region's aerial photos, a base layer. The last seven are legacy names, still read: `roadsPaths` reads as `roads`, `contoursRocks` as `contours`."
+                       "pistes", "features", "waymarked", "orthophoto", "cartography"],
+              "description": "A layer drawn from region packages; `aerialSummer` draws a range's summer photos and a region's `orthophoto` package. The last ten are legacy names, still read: `roadsPaths` reads as `roads`, `contoursRocks` as `contours`, `hillshade` as `hillshading`, `terrain3D` as `heightModel`, `waymarked` as `paths`, `orthophoto` as `aerialSummer`, and `cartography`, `trails`, `pistes` and `features`, the old base map, as its parts."
             }
           }
         },

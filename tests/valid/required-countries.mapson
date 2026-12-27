@@ -14,7 +14,7 @@
       "isEnabled": true,
       "source": {
         "region": {
-          "overlay": "cartography"
+          "overlay": "landscape"
         }
       },
       "requiredCountries": [

@@ -167,7 +167,7 @@ A `region` layer may name the [maps.json](#mapsjson) regions and ranges it requi
 [id](#region-ids), and whole countries:
 
 ```jsonc
-{ "source": { "region": { "overlay": "cartography" } },
+{ "source": { "region": { "overlay": "landscape" } },
   "requiredRegions": ["slovakia-presovsky", "mountains-vysoke_tatry"],
   "requiredCountries": ["AT"] }
 ```
@@ -822,7 +822,14 @@ A region of a country with an orthophoto mosaic (Slovakia's kraje) may carry an 
 package: the aerial photos as one raster archive, WebP tiles, with `orthophoto_maxzoom` and
 `orthophoto_source`, the photo source it was built from. When `mountains.aerial_sources` names
 that source, an app may load the zooms past the package online (a layer's `loadsPhotosOnline`).
-A map draws it through a base layer, `{ "source": { "region": { "overlay": "orthophoto" } } }`.
+A map draws it through the Aerial Summer layer, `{ "source": { "region": { "overlay": "aerialSummer" } } }`,
+which draws a range's summer photos too; `aerialWinter` is Aerial Winter.
+
+### Retired overlay names
+
+A reader still opens a map naming them: `waymarked` reads as `paths`, which draws the waymarked
+routes, `orthophoto` as `aerialSummer`, and `cartography`, the old base map, as its parts, each
+with that layer's switch, opacity and place.
 
 ### Region ids
 

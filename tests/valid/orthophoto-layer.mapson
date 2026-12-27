@@ -9,7 +9,7 @@
   "stack": [
     {
       "id": "5A1D0054-0000-4000-A000-000000000002",
-      "name": "Orthophoto",
+      "name": "Aerial Summer",
       "symbol": "camera.aperture",
       "role": "base",
       "opacity": 1,
@@ -17,7 +17,7 @@
       "loadsPhotosOnline": true,
       "source": {
         "region": {
-          "overlay": "orthophoto"
+          "overlay": "aerialSummer"
         }
       }
     }

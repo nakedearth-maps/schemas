@@ -36,12 +36,12 @@
   "stack": [
     {
       "id": "B2000000-0000-4000-8000-000000000001",
-      "name": "Cartography",
+      "name": "Landscape",
       "symbol": "map",
       "role": "base",
       "opacity": 1,
       "isEnabled": true,
-      "source": { "region": { "overlay": "cartography" } },
+      "source": { "region": { "overlay": "landscape" } },
       "requiredRegions": ["slovakia-zilinsky", "slovakia-presovsky"],
       "credits": [
         {

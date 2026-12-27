@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/mapson.schema.json",
+  "_schemaVersion": 1,
+  "id": "5A1D0114-0000-4000-A000-000000000001",
+  "name": "Retired overlay names are still read (114)",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": false,
+  "stack": [
+    {
+      "id": "5A1D0114-0000-4000-A000-000000000002",
+      "name": "Base map",
+      "symbol": "map",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": { "region": { "overlay": "cartography" } }
+    },
+    {
+      "id": "5A1D0114-0000-4000-A000-000000000003",
+      "name": "Orthophoto",
+      "symbol": "map",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": { "region": { "overlay": "orthophoto" } }
+    },
+    {
+      "id": "5A1D0114-0000-4000-A000-000000000004",
+      "name": "Waymarked trails",
+      "symbol": "map",
+      "role": "overlay",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": { "region": { "overlay": "waymarked" } }
+    }
+  ],
+  "styles": []
+}
