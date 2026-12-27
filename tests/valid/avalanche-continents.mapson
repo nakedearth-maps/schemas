@@ -30,6 +30,7 @@
         "refreshSeconds": 1800,
         "keepsLastAnswer": true,
         "avalanche": {
+          "bulletins": [{ "caaml": { "url": "https://avalanche.report/bulletins/latest/EUREGIO_en_CAAMLv6.json" }, "areas": { "url": "https://example.org/europe/regions.geojson.json" } }],
           "shown": "highest",
           "labels": "icon",
           "continents": [
