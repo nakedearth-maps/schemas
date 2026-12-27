@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/skifahrer/schemas/master/schema/v1/mapson.schema.json",
+  "_schemaVersion": 1,
+  "id": "0834FFB7-67BA-4327-87F2-E18AEE11B2FC",
+  "name": "Views",
+  "isBuiltIn": false,
+  "drawsRegions": false,
+  "isOnlineOnly": false,
+  "stack": [
+    {
+      "id": "0D1B0A2F-7CB7-42C2-9E48-A0005C72F202",
+      "name": "OSM",
+      "symbol": "map",
+      "role": "base",
+      "opacity": 1,
+      "isEnabled": true,
+      "source": {
+        "url": {
+          "template": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          "maxZoom": 19,
+          "format": "raster",
+          "attribution": "© OpenStreetMap contributors"
+        }
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "0834FFB7-67BA-4327-87F2-E18AEE11C001",
+      "name": "Wide",
+      "symbol": "map",
+      "origin": {
+        "arrangement": {}
+      },
+      "notes": "",
+      "adjustments": {
+        "lineWidthScale": 1,
+        "labelSizeScale": 1
+      },
+      "previewPicture": "iVBORw0KGgoAAAANSUhEUgAAAeEAAAFACAIAAAAEaFMSAAADcklEQVR42u3UMQ0AAAzDsOIsnCEfi2mHJSPIkXQKwE+RAMCjAfBoAI8GwKMBPBoAjwbAowE8GgCPBvBoADwaAI8G8GgAPBrAowHwaAA8GsCjAfBoAI8GwKMB8GgAjwbAowE8GgCPBsCjATwaAI8G8GgAPBoAjwbwaAA8GsCjAfBoADwawKMB8GgAjwbAowHwaACPBsCjATwaAI8GwKMBPBoAjwbwaAA8GgCPBvBoADwawKMB8GgAPBrAowHwaACPBsCjAfBoAI8GwKMBPBoAjwbwaBUAPBoAjwbwaAA8GsCjAfBoADwawKMB8GgAjwbAowHwaACPBsCjATwaAI8GwKMBPBoAjwbwaAA8GgCPBvBoADwawKMB8GgAPBrAowHwaACPBsCjAfBoAI8GwKMBPBoAjwbAowE8GgCPBvBoADwaAI8G8GgAPBrAowHwaAA8GsCjAfBoAI8GwKMB8GgAjwbAowE8GgCPBsCjATwaAI8G8GgAPBrAoyUA8GgAPBrAowHwaACPBsCjAfBoAI8GwKMBPBoAjwbAowE8GgCPBvBoADwaAI8G8GgAPBrAowHwaAA8GsCjAfBoAI8GwKMB8GgAjwbAowE8GgCPBsCjATwaAI8G8GgAPBoAjwbwaAA8GsCjAfBoADwawKMB8GgAjwbAowHwaACPBsCjATwaAI8GwKMBPBoAjwbwaAA8GgCPBvBoADwawKMB8GgAPBrAowHwaACPBsCjATxaBQCPBsCjATwaAI8G8GgAPBoAjwbwaAA8GsCjAfBoADwawKMB8GgAjwbAowHwaACPBsCjATwaAI8GwKMBPBoAjwbwaAA8GgCPBvBoADwawKMB8GgAPBrAowHwaACPBsCjAfBoAI8GwKMBPBoAjwbAowE8GgCPBvBoADwaAI8G8GgAPBrAowHwaAA8GsCjAfBoAI8GwKMB8GgAjwbAowE8GgCPBvBoCQA8GgCPBvBoADwawKMB8GgAPBrAowHwaACPBsCjAfBoAI8GwKMBPBoAjwbAowE8GgCPBvBoADwaAI8G8GgAPBrAowHwaAA8GsCjAfBoAI8GwKMB8GgAjwbAowE8GgCPBsCjATwaAI8G8GgAPBoAjwbwaAA8GsCjAfBoADwawKMB8GgAjwbAowHwaACPBsCjATwaAI8GwKMBPBoAjwbwaADOLOj9PilneTbBAAAAAElFTkSuQmCC"
+    }
+  ]
+}

@@ -106,6 +106,29 @@ Keys are language tags as Apple's `.lproj` folders name them (`de`, `pt-BR`, `zh
 shows the text for the language it runs in (`pt-BR` also takes `pt`), else `name` or `note`. The
 texts travel with the map: a file, iCloud, a shared map.
 
+### Views, and what they look like
+
+Optional. A map's `styles` are its **views**: the ways it can be looked at, which an app lists for
+people to pick from. Each may carry a `previewPicture`, a small picture of the map in that view, and
+`terrainViews`, what it lays over the mountains:
+
+```jsonc
+"styles": [
+  { "id": "…", "name": "Winter", "symbol": "snowflake", "previewPicture": "/9j/4AAQ…" /* … */ },
+  { "id": "…", "name": "Slope angle", "symbol": "angle", "terrainViews": "steepness" /* … */ }
+]
+```
+
+- `previewPicture` is a JPEG or PNG in base64, at most 480 × 320 pixels and 40 KB, best 3:2. It serves a
+  light and a dark app alike. A writer shrinks a picture to fit; a reader leaves out one it cannot
+  draw or that is larger, and keeps the view. Without one, the view shows its `symbol`.
+- It is part of the map, so a mapspack, a shared map and iCloud carry it with nothing to add. Where a
+  map must be small, in a link, a writer leaves the pictures out first and never a view.
+- `iconPicture` stays what it was: a small round icon, worn in place of the symbol.
+- `terrainViews` joins names by commas: `avalanche`, `aspect`, `steepness`, `heights`, `sun`, `grid`,
+  `flat`; `relief` alone lays nothing. On a view it goes before the map's own; absent, the map's
+  holds. A reader skips a name it does not know.
+
 ### A map without a dropped point
 
 Optional. Holding the map opens a dropped point: a sheet for that spot, whatever is drawn there.

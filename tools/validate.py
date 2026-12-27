@@ -23,6 +23,7 @@ Exits 1 when any file does not come out as expected.
 """
 
 import argparse
+import base64
 import hashlib
 import json
 import pathlib
@@ -62,6 +63,8 @@ SUFFIXES = {
 }
 MAGIC = b"RKZS"
 CONTAINER_VERSIONS = (1, 2)
+PREVIEW = (480, 320)
+PREVIEW_BYTES = 40_960
 
 try:
     import liblzfse
@@ -128,6 +131,43 @@ def json_issues(validator, data, where=""):
     except ValueError as error:
         return [f"{where}not readable JSON: {error}"]
     return schema_issues(validator, document, where)
+
+
+def picture_size(body):
+    """Width and height a PNG or JPEG says it has; None where it says none."""
+    if body[:8] == b"\x89PNG\r\n\x1a\n" and len(body) >= 24:
+        return struct.unpack(">II", body[16:24])
+    at = 2
+    while body[:2] == b"\xff\xd8" and at + 9 <= len(body) and body[at] == 0xFF:
+        kind = body[at + 1]
+        # the frame headers; C4, C8 and CC are tables
+        if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            height, width = struct.unpack(">HH", body[at + 5 : at + 9])
+            return width, height
+        at += 2 + struct.unpack(">H", body[at + 2 : at + 4])[0]
+    return None
+
+
+def mapson_issues(validator, data, where=""):
+    """The schema, then what it can't say: a preview picture's pixels and exact bytes."""
+    found = json_issues(validator, data, where)
+    if found:
+        return found
+    document = json.loads(data)
+    for one in document.get("maps", [document]):
+        for style in one.get("styles", []):
+            if "previewPicture" not in style:
+                continue
+            body = base64.b64decode(style["previewPicture"])
+            size = picture_size(body)
+            said = f"{where}style {style['name']!r}: its preview picture"
+            if len(body) > PREVIEW_BYTES:
+                found.append(f"{said} is {len(body)} bytes, over {PREVIEW_BYTES}")
+            elif size is None:
+                found.append(f"{said} is no PNG or JPEG")
+            elif not (0 < size[0] <= PREVIEW[0] and 0 < size[1] <= PREVIEW[1]):
+                found.append(f"{said} is {size[0]} x {size[1]}, over {PREVIEW[0]} x {PREVIEW[1]}")
+    return found
 
 
 def catalog_issues(validator, data):
@@ -217,7 +257,7 @@ def mapspack_issues(checking, folder):
     if found:
         return found
     mapson_data = (folder / "map.mapson").read_bytes()
-    found += json_issues(checking["mapson"], mapson_data, "map.mapson ")
+    found += mapson_issues(checking["mapson"], mapson_data, "map.mapson ")
     manifest_data = (folder / "package.json").read_bytes()
     found += json_issues(checking["mapspack"], manifest_data, "package.json ")
     if found:
@@ -353,6 +393,8 @@ def issues(checking, path):
         return catalog_issues(checking[kind], data)
     if kind == "laysets":
         return laysets_json_issues(checking[kind], data)
+    if kind == "mapson":
+        return mapson_issues(checking[kind], data)
     return json_issues(checking[kind], data)
 
 

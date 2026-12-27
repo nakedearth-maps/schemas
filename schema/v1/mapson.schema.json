@@ -69,6 +69,10 @@
         "iconPicture": { "$ref": "#/$defs/base64", "description": "A PNG or JPEG worn in place of the icon." },
         "hiddenFromPicker": { "type": "boolean" },
         "hidesLegend": { "type": "boolean", "description": "Whether the legend button is kept off this map; absent shows it." },
+        "terrainViews": {
+          "$ref": "#/$defs/terrainViews",
+          "description": "What the map lays over the ground of its mountains; absent lays nothing."
+        },
         "hidesDroppedPoint": { "type": "boolean", "description": "Whether holding this map opens no dropped point, leaving its layers' taps alone to answer; absent opens one." },
         "requiresUnlock": { "type": "boolean", "description": "Whether Face ID, Touch ID or the device passcode is asked before the map is shown or edited; absent opens it freely." },
         "access": { "$ref": "#/$defs/access" },
@@ -140,6 +144,18 @@
     "base64": {
       "type": "string",
       "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+    },
+    "previewPicture": {
+      "type": "string",
+      "allOf": [{ "$ref": "#/$defs/base64" }],
+      "pattern": "^(/9j/|iVBORw0KGgo)",
+      "maxLength": 54616,
+      "description": "A JPEG or PNG, base64: 40 KB (40,960 bytes) and 480 x 320 pixels at most, best 3:2. A reader leaves out one it cannot draw or that is larger, and keeps the style."
+    },
+    "terrainViews": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+(,[A-Za-z]+)*$",
+      "description": "Names joined by commas. Known: `avalanche`, `grid`, `aspect`, `flat`, `steepness`, `heights`, `sun`; `relief` alone lays nothing. A reader skips a name it does not know."
     },
     "datesMarker": {
       "const": "unix",
@@ -511,6 +527,14 @@
         "symbol": { "type": "string" },
         "iconTintHex": { "type": "string" },
         "iconPicture": { "$ref": "#/$defs/base64" },
+        "previewPicture": {
+          "$ref": "#/$defs/previewPicture",
+          "description": "What the map looks like in this style, shown where people pick one. Absent, a reader shows the symbol on its colour."
+        },
+        "terrainViews": {
+          "$ref": "#/$defs/terrainViews",
+          "description": "What this style lays over the ground; `relief` for nothing. Absent, the map's own `terrainViews` hold."
+        },
         "origin": { "$ref": "#/$defs/styleOrigin" },
         "notes": { "type": "string" },
         "adjustments": { "$ref": "#/$defs/styleAdjustments" },
