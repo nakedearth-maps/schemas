@@ -43,7 +43,7 @@
       "isEnabled": true,
       "source": {
         "region": {
-          "overlay": "waymarked"
+          "overlay": "paths"
         }
       }
     }
