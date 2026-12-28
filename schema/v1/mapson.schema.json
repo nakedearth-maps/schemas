@@ -740,13 +740,14 @@
         "cookies": { "$ref": "#/$defs/cookiePreflight" },
         "avalanche": {
           "type": "object",
-          "required": ["shown"],
+          "required": ["shown", "bulletins"],
           "description": "The answer is CAAML v6 avalanche bulletins, whoever publishes them: each region the bulletins name is drawn from the EAWS outlines in its danger level's colour.",
           "properties": {
             "shown": { "type": "string", "enum": ["highest", "above", "below", "morning", "afternoon"], "description": "The level a region is coloured by: the day's highest, above or below the elevation bound, the morning's or the afternoon's." },
+            "bulletins": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/avalancheSource" }, "description": "The CAAML bulletins the layer reads, each with the areas it rates; several are joined." },
             "labels": { "type": "string", "enum": ["icon", "number"], "description": "What a region's label point wears: the EAWS icon of its level, or the level's number. Absent: `icon`." },
-            "outlines": { "type": "string", "pattern": "^https?://.*\\{file\\}", "description": "Where the EAWS region outlines are, a template of the repository's `{file}` (`AT-07`). Absent: regions.avalanches.org." },
-            "continents": { "type": "array", "items": { "enum": ["europe", "asia", "africa", "north-america", "south-america", "oceania", "antarctica"] }, "uniqueItems": true, "description": "The continents whose bulletins and outlines maptiles' layer reads, maps-core's `Continent` keys. Absent or empty: every continent of `avalanche/index.json`." }
+            "outlines": { "type": "string", "pattern": "^https?://.*\\{file\\}", "description": "Legacy, for readers before `bulletins`: where the EAWS region outlines are, a template of the repository's `{file}` (`AT-07`). Absent: regions.avalanches.org." },
+            "continents": { "type": "array", "items": { "enum": ["europe", "asia", "africa", "north-america", "south-america", "oceania", "antarctica"] }, "uniqueItems": true, "description": "For maptiles' layer: the continents picked, which `bulletins` follows; also read by apps before `bulletins`. The continents whose bulletins and outlines maptiles' layer reads, maps-core's `Continent` keys. Absent or empty: every continent of `avalanche/index.json`." }
           }
         },
         "stations": {
@@ -760,6 +761,39 @@
             "pictures": { "allOf": [{ "$ref": "#/$defs/stationAddress" }, { "pattern": "\\{span\\}" }], "description": "The address of the service's own chart of a station, a template of its `{id}` or `{plot}` and the `{span}`: `tag`, `dreitage`, `woche`, `monat` or `winter`." }
           }
         }
+      }
+    },
+
+    "avalancheSource": {
+      "type": "object",
+      "required": ["caaml", "areas"],
+      "additionalProperties": false,
+      "properties": {
+        "caaml": {
+          "allOf": [{ "$ref": "#/$defs/avalanchePart" }],
+          "properties": { "data": { "type": ["object", "array", "string"] } },
+          "description": "CAAML bulletins: the collection, one bulletin or a list as JSON, or the file's text (JSON or XML)."
+        },
+        "areas": {
+          "allOf": [{ "$ref": "#/$defs/avalanchePart" }],
+          "properties": { "data": { "type": ["object", "string"] } },
+          "description": "GeoJSON outlines of the regions the bulletins name, each feature with its region `id` (or `regionID`) and optional `start_date` and `end_date`. A link may name a mirror's `{file}`."
+        },
+        "heights": {
+          "allOf": [{ "$ref": "#/$defs/avalanchePart" }],
+          "properties": { "data": { "type": ["object", "string"] } },
+          "description": "Optional, recommended: GeoJSON naming each region's treeline in metres, features with `properties.id` and `properties.elevation_line`, so the lower and the upper warning show on the map."
+        }
+      }
+    },
+
+    "avalanchePart": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["url"] }, { "required": ["data"] }],
+      "properties": {
+        "url": { "type": "string", "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#]+", "description": "An http or https link to the data." },
+        "data": { "description": "The data itself." }
       }
     },
 
