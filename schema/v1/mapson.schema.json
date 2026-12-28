@@ -1107,16 +1107,78 @@
       "required": ["kind"],
       "description": "What a tap does. The kind of link is the author's, never the data's: a reader refuses a scheme filled from a key. A reader hides a button whose `kind` it does not know and keeps it through a save.",
       "properties": {
-        "kind": { "type": "string", "description": "Known: `link`, `call`, `message`, `email`, `copy`." },
+        "kind": { "type": "string", "description": "Known: `link`, `call`, `message`, `email`, `copy`, `request`." },
         "template": {
           "type": "string",
           "description": "`link`: an address whose scheme is written out (`https`, `mailto`, another app's); `call` and `message`: a number; `email`: an address; `copy`: the text. `{key}` is the point's value."
         },
         "subject": { "type": "string", "description": "`email`'s subject template." },
-        "body": { "type": "string", "description": "`message`'s and `email`'s body template." }
+        "body": { "type": "string", "description": "`message`'s and `email`'s body template." },
+        "request": { "$ref": "#/$defs/detailRequest" }
       },
-      "if": { "properties": { "kind": { "enum": ["link", "call", "message", "email", "copy"] } } },
-      "then": { "required": ["template"], "properties": { "template": { "minLength": 1 } } }
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["link", "call", "message", "email", "copy"] } } },
+          "then": { "required": ["template"], "properties": { "template": { "minLength": 1 } } } },
+        { "if": { "properties": { "kind": { "const": "request" } } }, "then": { "required": ["request"] } }
+      ]
+    },
+    "detailRequest": {
+      "type": "object",
+      "required": ["steps"],
+      "description": "What a `request` button sends: requests in order, cookies kept between them. All a tap does stands here; a reader adds nothing of its own for a site.",
+      "properties": {
+        "lookups": {
+          "type": ["array", "null"], "maxItems": 6,
+          "description": "Values read before the first step, each into its own key.",
+          "items": {
+            "type": "object",
+            "required": ["url", "key", "path"],
+            "properties": {
+              "url": { "type": "string", "description": "An https address template; `{lat}` and `{lon}` are the point." },
+              "key": { "type": "string" },
+              "path": { "type": "string", "description": "Dots through the answer: `features.0.attributes.NAME`." }
+            }
+          }
+        },
+        "steps": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/detailRequestStep" } },
+        "asPDF": { "type": ["boolean", "null"], "description": "The page the steps end on opens as a PDF." },
+        "pause": { "type": ["number", "null"], "description": "Seconds between two steps, held to 1 to 60; 4 when absent." },
+        "filling": { "type": ["number", "null"], "description": "Seconds a loaded page's own scripts may go on filling it, held to 0 to 30; 1.5 when absent." },
+        "check": {
+          "type": ["object", "null"],
+          "description": "What the author knows of the site's check for a person. A reader never answers a check, and always takes a captcha or a password for one.",
+          "properties": {
+            "marks": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Texts only the check's page holds, in any case." },
+            "statuses": { "type": ["array", "null"], "items": { "type": "integer", "minimum": 400, "maximum": 599 }, "description": "Refusals that may carry the check's page; 403, 429 and 503 when absent." },
+            "passes": { "type": ["integer", "null"], "description": "Checks a person passes before the page is left to them, held to 0 to 5; 1 when absent." }
+          }
+        }
+      }
+    },
+    "detailRequestStep": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "method": { "type": ["string", "null"], "description": "`GET` when absent; `POST`, `PUT`, `PATCH`, `DELETE` or `HEAD`, in any case.", "pattern": "^([Gg][Ee][Tt]|[Pp][Oo][Ss][Tt]|[Pp][Uu][Tt]|[Pp][Aa][Tt][Cc][Hh]|[Dd][Ee][Ll][Ee][Tt][Ee]|[Hh][Ee][Aa][Dd])$" },
+        "url": { "type": "string", "minLength": 1, "description": "An https address template; values are percent-encoded into it." },
+        "headers": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+        "form": { "type": ["object", "null"], "additionalProperties": { "type": "string" }, "description": "Sent as `application/x-www-form-urlencoded`; the values are templates." },
+        "body": { "type": ["string", "null"], "description": "Sent as written where there is no `form`; a template." },
+        "carry": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Hidden inputs of the last page to send along, by name; `*` is all." },
+        "take": {
+          "type": ["array", "null"],
+          "description": "Values of this answer kept for the steps after it.",
+          "items": {
+            "type": "object",
+            "required": ["key", "from", "path"],
+            "properties": {
+              "key": { "type": "string" },
+              "from": { "type": "string", "description": "Known: `json` (a path), `header` (a name), `input` (a hidden input's name)." },
+              "path": { "type": "string" }
+            }
+          }
+        }
+      }
     },
     "detailText": {
       "type": "object",
@@ -1125,7 +1187,7 @@
         "title": { "type": "string" },
         "titleTranslations": { "$ref": "#/$defs/translations" },
         "value": { "type": "string", "description": "A template: `{tooltip}`." },
-        "style": { "type": "string", "enum": ["plain", "warning"] },
+        "style": { "type": "string", "enum": ["plain", "warning", "box"] },
         "showsIcon": { "type": "boolean" },
         "hidesWhenEmpty": { "type": "boolean" }
       }
