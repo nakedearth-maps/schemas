@@ -1128,7 +1128,7 @@
       "description": "What a `request` button sends: requests in order, cookies kept between them. All a tap does stands here; a reader adds nothing of its own for a site.",
       "properties": {
         "lookups": {
-          "type": ["array", "null"], "maxItems": 6,
+          "type": "array", "maxItems": 6,
           "description": "Values read before the first step, each into its own key.",
           "items": {
             "type": "object",
@@ -1141,16 +1141,16 @@
           }
         },
         "steps": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/detailRequestStep" } },
-        "asPDF": { "type": ["boolean", "null"], "description": "The page the steps end on opens as a PDF." },
-        "pause": { "type": ["number", "null"], "description": "Seconds between two steps, held to 1 to 60; 4 when absent." },
-        "filling": { "type": ["number", "null"], "description": "Seconds a loaded page's own scripts may go on filling it, held to 0 to 30; 1.5 when absent." },
+        "asPDF": { "type": "boolean", "description": "The page the steps end on opens as a PDF." },
+        "pause": { "type": "number", "description": "Seconds between two steps, held to 1 to 60; 4 when absent." },
+        "filling": { "type": "number", "description": "Seconds a loaded page's own scripts may go on filling it, held to 0 to 30; 1.5 when absent." },
         "check": {
-          "type": ["object", "null"],
+          "type": "object",
           "description": "What the author knows of the site's check for a person. A reader never answers a check, and always takes a captcha or a password for one.",
           "properties": {
-            "marks": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Texts only the check's page holds, in any case." },
-            "statuses": { "type": ["array", "null"], "items": { "type": "integer", "minimum": 400, "maximum": 599 }, "description": "Refusals that may carry the check's page; 403, 429 and 503 when absent." },
-            "passes": { "type": ["integer", "null"], "description": "Checks a person passes before the page is left to them, held to 0 to 5; 1 when absent." }
+            "marks": { "type": "array", "items": { "type": "string" }, "description": "Texts only the check's page holds, in any case." },
+            "statuses": { "type": "array", "items": { "type": "integer", "minimum": 400, "maximum": 599 }, "description": "Refusals that may carry the check's page; 403, 429 and 503 when absent." },
+            "passes": { "type": "integer", "description": "Checks a person passes before the page is left to them, held to 0 to 5; 1 when absent." }
           }
         }
       }
@@ -1159,14 +1159,14 @@
       "type": "object",
       "required": ["url"],
       "properties": {
-        "method": { "type": ["string", "null"], "description": "`GET` when absent; `POST`, `PUT`, `PATCH`, `DELETE` or `HEAD`, in any case.", "pattern": "^([Gg][Ee][Tt]|[Pp][Oo][Ss][Tt]|[Pp][Uu][Tt]|[Pp][Aa][Tt][Cc][Hh]|[Dd][Ee][Ll][Ee][Tt][Ee]|[Hh][Ee][Aa][Dd])$" },
+        "method": { "type": "string", "description": "`GET` when absent; `POST`, `PUT`, `PATCH`, `DELETE` or `HEAD`, in any case.", "pattern": "^([Gg][Ee][Tt]|[Pp][Oo][Ss][Tt]|[Pp][Uu][Tt]|[Pp][Aa][Tt][Cc][Hh]|[Dd][Ee][Ll][Ee][Tt][Ee]|[Hh][Ee][Aa][Dd])$" },
         "url": { "type": "string", "minLength": 1, "description": "An https address template; values are percent-encoded into it." },
-        "headers": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
-        "form": { "type": ["object", "null"], "additionalProperties": { "type": "string" }, "description": "Sent as `application/x-www-form-urlencoded`; the values are templates." },
-        "body": { "type": ["string", "null"], "description": "Sent as written where there is no `form`; a template." },
-        "carry": { "type": ["array", "null"], "items": { "type": "string" }, "description": "Hidden inputs of the last page to send along, by name; `*` is all." },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "form": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Sent as `application/x-www-form-urlencoded`; the values are templates." },
+        "body": { "type": "string", "description": "Sent as written where there is no `form`; a template." },
+        "carry": { "type": "array", "items": { "type": "string" }, "description": "Hidden inputs of the last page to send along, by name; `*` is all." },
         "take": {
-          "type": ["array", "null"],
+          "type": "array",
           "description": "Values of this answer kept for the steps after it.",
           "items": {
             "type": "object",
