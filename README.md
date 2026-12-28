@@ -361,6 +361,20 @@ and one or more `sections`, each a title above blocks.
   point, and then only `https` or `http`. `call` and `message` keep digits, `+`, `*` and `#`;
   `email` takes an address that parses as one, with `subject` and `body` templates; `copy`
   copies its text.
+- **A `request` button says all it does in its `request`**: the `lookups` read first, the `steps`
+  sent in order with cookies kept, `asPDF`, the seconds of `pause` between steps (4) and of
+  `filling` a loaded page may take (1.5), and in `check` how the site's check for a person is
+  known (`marks`, `statuses`) and how many a person passes before the page is left to them
+  (`passes`, 1). A reader sends to `https` alone and never answers a check itself; a captcha or
+  a password is one whatever `check` says.
+
+  ```jsonc
+  { "kind": "request", "request": { "asPDF": true, "pause": 4,
+    "check": { "marks": ["Checking your browser"], "passes": 1 },
+    "steps": [ { "url": "https://forms.example.org/start" },
+               { "method": "POST", "url": "https://forms.example.org/pick", "carry": ["*"],
+                 "form": { "number": "{parcel}" } } ] } }
+  ```
 - A reader skips a block `kind`, an app `part`, a `builtIn` or an action `kind` it does not
   know, and keeps it through a save.
 - **Older keys.** `apiReading.detailRows`, `apiReading.connectionCard` and `esriDetailRows`
